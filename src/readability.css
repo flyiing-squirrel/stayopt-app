@@ -1,0 +1,76 @@
+/* Readable Korean typography and explicit foregrounds for every surface. */
+:root{--body-font:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;--muted:#4C5E54}
+html{font-size:17px}
+.stApp,input,textarea,button,[data-baseweb="select"],[data-testid="stMarkdownContainer"]{font-family:var(--body-font)!important}
+[data-testid="stMarkdownContainer"] p,[data-testid="stMarkdownContainer"] li{font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+h1{font-size:36px!important;letter-spacing:-.035em;line-height:1.4!important}
+h2{font-size:24px!important;line-height:1.45!important;letter-spacing:-.025em}
+h3{font-size:20px!important;line-height:1.5!important}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p{font-size:14px!important;line-height:1.75!important;color:var(--muted)}
+[data-testid="stWidgetLabel"] p{font-size:15px!important;font-weight:600;line-height:1.6}
+input,textarea,[data-baseweb="select"]{font-size:16px!important}
+button p,[data-testid="stPopoverButton"] p{font-size:15px!important;font-weight:500;line-height:1.5!important}
+button{min-height:42px}
+[data-testid="stExpander"] summary p{font-size:15px!important;font-weight:600}
+[data-testid="stMetricLabel"],[data-testid="stMetricLabel"] p{font-size:15px!important;color:#4C5E54}
+[data-testid="stMetricValue"]{font-size:29px!important;line-height:1.35;letter-spacing:-.025em}
+[data-testid="stMetricValue"] p{font-size:29px!important;font-weight:650!important;line-height:1.35!important}
+[data-testid="stMetric"]{padding:16px;min-height:104px}
+[data-testid="stTabs"] [role="tab"],[data-testid="stTabs"] [role="tab"] p{font-size:15px!important}
+[data-testid="stTabs"] [role="tab"]::before{font-size:13px;color:#5A6657}
+.brand-descriptor,.masthead-meta{font-size:12px;line-height:1.5;letter-spacing:.09em}
+.page-kicker,.section-index,.eyebrow{font-size:13px;letter-spacing:.08em}
+.intro-note,.hotel-tag,.replay-entrance{font-size:14px;line-height:1.7}
+.stat-label{font-size:15px;color:#4C5E54;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.stat-note{font-size:13px;color:#4C5E54;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.stat-value{font-size:30px;line-height:1.4;letter-spacing:-.025em}
+.stat-value small{font-size:14px}
+.overview-stat{padding:16px 20px}
+.chip{font-size:13px;line-height:1.6}
+.decision p,.risk-gauge-head,.risk-gauge-label{font-size:14px;line-height:1.7}
+.source-note,.workspace-footer{font-size:14px;line-height:1.75}
+.st-key-connection_bar [data-testid="stCaptionContainer"]{font-size:14px}
+.calendar-weekday,.weekday,.legend-labels{font-size:14px!important;color:#4C5E54!important}
+.st-key-calendar_grid button p{font-size:16px!important;line-height:1.5!important}
+
+/* The sidebar owns dark surfaces; light controls always own dark text. */
+[data-testid="stSidebar"]{background:#203D34;color:#F3F5EE}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding:1.75rem 1.1rem}
+[data-testid="stSidebar"] h2{font-size:18px!important;font-weight:700!important;line-height:1.5}
+[data-testid="stSidebar"] h3{font-size:17px!important}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] label{color:#F0F4ED}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{font-size:15px!important;color:#F0F4ED!important}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{font-size:14px!important;line-height:1.75!important;color:#D1DED3!important}
+[data-testid="stSidebar"] details{background:#294A3E;border:1px solid #748D7B!important}
+[data-testid="stSidebar"] details>summary{background:#345648!important;color:#F6F7EF!important;padding:12px!important}
+[data-testid="stSidebar"] details>summary:hover{background:#3C6251!important}
+[data-testid="stSidebar"] details>summary [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] details>summary p{color:#F6F7EF!important;font-size:15px!important;font-weight:650}
+[data-testid="stSidebar"] details>summary [data-testid="stIconMaterial"]{color:#F6F7EF!important}
+[data-testid="stSidebar"] button[kind="secondary"],[data-testid="stSidebar"] [data-testid="stDownloadButton"] button{background:#F4F3E9!important;color:#203D34!important;border:1px solid #D8DCCB!important}
+[data-testid="stSidebar"] button[kind="secondary"]:hover,[data-testid="stSidebar"] [data-testid="stDownloadButton"] button:hover{background:#E3EBD9!important;border-color:#A9C49E!important}
+[data-testid="stSidebar"] button[kind="secondary"] [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] button[kind="secondary"] p,[data-testid="stSidebar"] [data-testid="stDownloadButton"] button p{color:#203D34!important;font-size:14px!important;font-weight:650!important;white-space:normal!important;word-break:keep-all;overflow:visible!important;text-overflow:clip!important}
+[data-testid="stSidebar"] button[kind="secondary"] [data-testid="stIconMaterial"]{color:#203D34!important}
+[data-testid="stSidebar"] [data-baseweb="input"],[data-testid="stSidebar"] [data-baseweb="select"]>div,[data-testid="stSidebar"] [data-testid="stNumberInputContainer"]{background:#FBFAF3!important;color:#203D34!important}
+[data-testid="stSidebar"] input,[data-testid="stSidebar"] textarea,[data-testid="stSidebar"] [data-baseweb="select"] [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] [data-baseweb="select"] input{color:#203D34!important;-webkit-text-fill-color:#203D34}
+[data-testid="stSidebar"] [data-testid="stNumberInputContainer"] button{color:#203D34!important;background:#FBFAF3!important}
+[data-testid="stSidebar"] [data-testid="stTooltipIcon"]{color:#DCE8DA!important}
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"],[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] p,[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small{color:#203D34!important}
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small{font-size:13px!important}
+[data-testid="stSidebar"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] [data-testid="stAlert"] p{color:#203D34!important}
+[data-testid="stSidebar"] [role="slider"]{background:#E6D4A5!important;box-shadow:0 0 0 2px #AB9362!important}
+[data-testid="stSidebar"] [data-testid="stSliderThumbValue"],[data-testid="stSidebar"] [data-testid="stSliderTickBar"]{color:#F2F4EA!important;font-size:14px!important}
+.st-key-preset_2 button,.st-key-preset_5 button,.st-key-preset_10 button,.st-key-capacity_preset_100 button,.st-key-capacity_preset_75 button,.st-key-capacity_preset_50 button{padding:8px 4px!important;min-height:44px}
+
+/* Intro text uses the same Korean sans face, with generous size and contrast. */
+.hotel-entrance{font-family:var(--body-font);outline:none}
+.hotel-entrance h1{font-family:var(--body-font)!important;font-size:clamp(32px,3vw,48px)!important;font-weight:650!important;letter-spacing:-.045em!important;line-height:1.5!important}
+.entrance-eyebrow{font-size:13px!important;color:#E9DFC8;line-height:1.7}
+.entrance-description{font-size:18px!important;color:#F5F1E5;line-height:1.9!important}
+.entrance-hint{font-size:14px!important;color:#EEE8D9;line-height:1.7}
+.entrance-topline,.entrance-bottomline{font-size:12px;letter-spacing:.08em}
+.entrance-arrival-label small{font-size:16px;line-height:1.7;font-weight:600}
+.entrance-arrival-label span{font-size:25px}
+@media(max-width:1100px){.brand-descriptor,.masthead-meta{font-size:11px}.overview-stat{padding:14px}}
+@media(max-width:600px){h1{font-size:29px!important}h2{font-size:22px!important}h3{font-size:19px!important}.brand-descriptor{font-size:10px}.masthead-meta{display:none}.replay-entrance{font-size:12px}.stat-label{font-size:14px}.stat-note{font-size:13px}.stat-value{font-size:27px}.overview-stat{padding:14px}.hotel-tag{font-size:13px}.hotel-entrance h1{font-size:28px!important}.entrance-eyebrow{font-size:11px!important}.entrance-description{font-size:16px!important}.entrance-hint{font-size:13px!important}.entrance-topline,.entrance-bottomline{font-size:10px;letter-spacing:.04em}.entrance-topline{left:7%;right:7%}.entrance-topline>span{max-width:150px}.entrance-bottomline span:first-child{max-width:170px}.st-key-calendar_grid button p{font-size:13px!important}}
+@media(max-width:360px){.hotel-entrance h1{font-size:24px!important}.entrance-description{font-size:15px!important}.entrance-topline>span{max-width:130px}.entrance-bottomline{font-size:9px}.brand-descriptor{font-size:9px}.stat-label{font-size:13px}.overview-stat{padding:12px}}
+@media(max-height:650px){.hotel-entrance h1{font-size:27px!important}.entrance-description{font-size:16px!important}.entrance-topline,.entrance-bottomline{font-size:10px}}

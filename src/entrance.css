@@ -1,0 +1,56 @@
+/* A photographed lobby behind two bronze-framed glass doors. */
+.entrance-bootstrap{position:fixed;inset:0;z-index:2147482000;background:#17251F;color:#F1EAD9;display:grid;place-items:center}
+.entrance-bootstrap span{font:400 42px Georgia,serif;letter-spacing:-.04em}
+.stayopt-controller-ready .entrance-bootstrap{display:none}
+.hotel-entrance{position:fixed;inset:0;z-index:2147483000;background:#17251F;color:#F1EAD9;isolation:isolate;overflow:hidden;font-family:Arial,'Malgun Gothic',sans-serif}
+.entrance-world{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 48%;transform:scale(1);transition:transform 3.2s cubic-bezier(.25,.05,.25,1);will-change:transform}
+.entrance-lobby{position:absolute;inset:-2%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#AC9874,#483F30 70%);opacity:0;transition:opacity .9s ease}
+.is-lobby-ready .entrance-lobby{opacity:1}
+.lobby-photograph{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.025);transform-origin:50% 48%;filter:brightness(.88) saturate(.88);transition:transform 3.2s cubic-bezier(.25,.05,.25,1),filter 2.1s ease;will-change:transform}
+.lobby-atmosphere{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 15%,#211B1560 100%);pointer-events:none}
+.entrance-door{position:absolute;top:-1px;bottom:-1px;width:50%;z-index:2;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;box-sizing:border-box;background:linear-gradient(112deg,#BFC6B412 0%,#DFDFC007 40%,#172C2638 100%);border:12px solid #56472F;border-top-width:16px;border-bottom-width:14px;box-shadow:inset 0 0 0 1px #D8C594A0,inset 0 0 0 7px #1F251E60,0 0 0 1px #AF9770,0 15px 35px #0005;transition:transform 2.25s .12s cubic-bezier(.45,.02,.2,1),filter 1.8s .12s ease}
+.entrance-door::before{content:'';position:absolute;inset:8px;background:linear-gradient(115deg,#EDE7CE12,transparent 38%,#F6EACA12 40%,transparent 42%,transparent 72%,#FCF8DB0C 74%,transparent 75%);border:1px solid #D2C49C50;pointer-events:none}
+.entrance-door::after{content:'';position:absolute;left:0;right:0;top:18%;height:1px;background:#BDAA7C7A;box-shadow:0 1px #302B22AA;pointer-events:none}
+.entrance-door-left{left:0;transform-origin:0% 50%;transform:rotateY(0);border-right-width:9px}
+.entrance-door-right{right:0;transform-origin:100% 50%;transform:rotateY(0);border-left-width:9px;background:linear-gradient(68deg,#172C2638,#DFDFC007 60%,#BFC6B412)}
+.entrance-door i{position:absolute;inset:12px;border:1px solid #D5C99B2E;border-radius:2px;box-shadow:inset 0 0 28px #00000008}
+.entrance-door span{position:absolute;top:55%;height:clamp(90px,18vh,160px);width:8px;border-radius:3px;background:linear-gradient(90deg,#6B5838,#E7D3A1 35%,#B69B62 72%,#735B37);box-shadow:3px 4px 7px #0007,0 0 0 1px #EADCB650}
+.entrance-door-left span{right:23px}.entrance-door-right span{left:23px}
+.entrance-threshold{position:absolute;z-index:3;bottom:-1px;left:0;right:0;height:9px;background:linear-gradient(#BCAA8260,#574C33);box-shadow:0 -1px #D1C19860;transition:opacity 1s .5s}
+.entrance-reading-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,#12261E65,transparent 22%,#101F1845 80%,#101C16A0),radial-gradient(ellipse at 50% 48%,#12221CEB 0%,#16281CCA 21%,#15261D60 54%,#12241E2B 90%);transition:opacity 1s ease;pointer-events:none}
+.entrance-topline,.entrance-bottomline{position:absolute;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;z-index:6;font-size:9px;letter-spacing:.15em;color:#E0D6BD;text-shadow:0 1px 10px #0009}
+.entrance-topline{top:32px}.entrance-bottomline{bottom:28px;font-size:8px;letter-spacing:.17em;transition:opacity .4s}
+.entrance-content{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:90px 24px;transition:opacity .4s ease,transform .65s ease;animation:entrance-content-in 1s .1s both}
+.entrance-emblem{width:44px;height:52px;color:#DAC99A;margin-bottom:26px;filter:drop-shadow(0 2px 10px #0007)}
+.entrance-emblem svg{width:100%;height:100%}
+.entrance-eyebrow{font-size:9px!important;letter-spacing:.2em!important;color:#D4C7A8;margin:0 0 18px!important}
+.hotel-entrance h1{font-family:Georgia,'Batang',serif;color:#FBF5E8!important;font-size:clamp(26px,3.2vw,48px)!important;line-height:1.55!important;font-weight:400!important;letter-spacing:-.05em!important;margin:0!important;padding:0!important;text-shadow:0 2px 28px #07130BA0}
+.entrance-description{font-size:13px!important;line-height:1.9!important;color:#E0DFCC;margin:20px 0 28px!important;letter-spacing:-.01em!important;text-shadow:0 1px 8px #0007}
+.entrance-enter{display:flex;justify-content:space-between;align-items:center;gap:40px;min-width:240px;padding:17px 22px;background:#F0E8D7;color:#223F34;border:1px solid #F8E9C6;font:500 13px Arial,'Malgun Gothic',sans-serif;cursor:pointer;transition:background .3s,transform .3s,box-shadow .3s;position:relative;box-shadow:0 4px 24px #0003}
+.entrance-enter span:last-child{font-size:20px;transition:transform .3s}
+.entrance-enter:hover{background:#FFF9E9;transform:translateY(-3px);box-shadow:0 10px 32px #0005}
+.entrance-enter:hover span:last-child{transform:translate(3px,-3px)}
+.entrance-enter:focus-visible{outline:2px solid #F5D998!important;outline-offset:6px}
+.entrance-hint{font-size:10px!important;color:#C8CBB6;margin-top:16px!important;letter-spacing:.02em;text-shadow:0 1px 8px #0007}
+.entrance-light-spill{position:absolute;left:50%;top:0;bottom:0;width:2px;z-index:3;background:#FAE7AB;box-shadow:0 0 18px 1px #E4D29740;opacity:.3;pointer-events:none;transition:opacity .8s ease}
+.entrance-arrival-label{position:absolute;z-index:5;bottom:13%;left:24px;right:24px;text-align:center;opacity:0;pointer-events:none;color:#FFFAED;text-shadow:0 2px 18px #000B}
+.entrance-arrival-label span{display:block;font:400 20px Georgia,serif;letter-spacing:.25em;margin-bottom:10px}
+.entrance-arrival-label small{font-size:11px;letter-spacing:.04em}
+.is-preparing .entrance-enter{cursor:wait;opacity:.85}
+.is-entering .entrance-content{opacity:0;transform:translateY(-8px) scale(1.025);pointer-events:none;animation:none}
+.is-entering .entrance-reading-shade{opacity:0}
+.is-entering .entrance-door-left{transform:rotateY(-100deg);filter:brightness(.65)}
+.is-entering .entrance-door-right{transform:rotateY(100deg);filter:brightness(.65)}
+.is-entering .entrance-world{transform:scale(1.12)}
+.is-entering .lobby-photograph{transform:scale(1.15);filter:brightness(1.02) saturate(.96)}
+.is-entering .entrance-threshold,.is-entering .entrance-light-spill,.is-entering .entrance-bottomline{opacity:0}
+.is-entering .entrance-topline>span{opacity:0;transition:opacity .4s}
+.is-entering .entrance-arrival-label{animation:entrance-arrival 2.1s .7s both}
+.hotel-entrance.is-revealing{animation:entrance-dissolve .9s both}
+.is-awaiting-workspace .entrance-arrival-label{animation:none;opacity:1}
+@keyframes entrance-content-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes entrance-arrival{0%,100%{opacity:0;transform:translateY(8px)}25%,75%{opacity:1;transform:translateY(0)}}
+@keyframes entrance-dissolve{from{opacity:1}to{opacity:0}}
+@media(max-width:600px){.masthead-tools .masthead-meta{display:none}.replay-entrance{font-size:10px}.entrance-world{perspective:1000px}.entrance-topline{top:24px;font-size:7px;left:7%;right:6%}.entrance-topline>span{max-width:170px;line-height:1.7}.entrance-bottomline{left:8%;right:8%;bottom:24px;font-size:7px}.entrance-bottomline span:first-child{max-width:170px;line-height:1.8}.entrance-content{padding:80px 24px}.entrance-emblem{width:34px;height:42px;margin-bottom:24px}.entrance-eyebrow{font-size:7px!important}.hotel-entrance h1{font-size:25px!important}.entrance-description{font-size:12px!important}.entrance-door{border-width:8px}.entrance-door-left{border-right-width:5px}.entrance-door-right{border-left-width:5px}.entrance-door i{inset:7px}.entrance-door-left span{right:12px}.entrance-door-right span{left:12px}.entrance-door span{height:100px;width:5px}.entrance-enter{min-width:220px;padding:15px 20px}.entrance-hint{font-size:9px!important}.lobby-photograph{object-position:50% 50%}.entrance-reading-shade{background:linear-gradient(180deg,#10221960,#10221960),radial-gradient(ellipse at 50% 50%,#13271ED9,transparent 95%)}[data-testid="stTabs"] [role="tablist"]{gap:4px;justify-content:flex-start}[data-testid="stTabs"] [role="tab"]{flex:0 0 auto;padding:12px!important}[data-testid="stTabs"] [role="tab"]::before{margin-right:5px}.overview-stat:hover{transform:none}}
+@media(max-height:650px){.entrance-emblem{width:28px;height:34px;margin-bottom:14px}.entrance-eyebrow{margin-bottom:12px!important}.hotel-entrance h1{font-size:clamp(23px,3vw,34px)!important}.entrance-description{margin:12px 0 18px!important}.entrance-content{padding:60px 24px}.entrance-hint{margin-top:10px!important}}
+@media(prefers-reduced-motion:reduce){html:not(.stayopt-cinematic-active) *,html:not(.stayopt-cinematic-active) *::before,html:not(.stayopt-cinematic-active) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.st-key-calendar_grid button:hover,.overview-stat:hover,.entrance-enter:hover{transform:none!important}}
