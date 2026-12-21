@@ -9,7 +9,7 @@ TEAL='#285846'
 BLUE='#3B70B2'
 SLATE='#859185'
 ORANGE='#A16D34'
-POLICY_LABELS=['예약 한도 100%', '고정 +15%', '고정 +30%', 'StayOpt AI', 'AI + 고단가 보호']
+POLICY_LABELS=['무오버부킹 (100%)', '고정 오버부킹 (+15%)', '고정 오버부킹 (+30%)', 'AI 스마트 오버부킹', 'AI 오버부킹 + 고단가 보호']
 POLICY_COLORS=[SLATE,'#99B9C8',BLUE,TEAL,ORANGE]
 CHART_CONFIG={'displaylogo':False,'modeBarButtonsToRemove':['lasso2d','select2d']}
 
