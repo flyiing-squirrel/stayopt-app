@@ -13,7 +13,7 @@
   const values = new WeakMap();
   let selectedTab = null, selectedIndex = 0, framePending = false;
   let entrance = null, returnFocus = null, entranceTimer = null;
-  const lobbyImageUrl = new URL('./app/static/hotel-lobby-v2.png', hostWindow.location.href).href;
+  const lobbyImageUrl = '/app/static/hotel-lobby-v2.png';
   const lobbyPreload = new hostWindow.Image();
   let imageLoaded = false;
   const lobbyReady = new Promise(resolve => {
@@ -189,11 +189,107 @@
       if (observed.has(el)) return;
       observed.add(el); revealObserver.observe(el);
     });
+    applyGlossary();
     if (entrance) setAppInert(true);
   }
+
+  /* ---- Interactive Luxury Hospitality Glossary Tooltips ---- */
+  const GLOSSARY = [
+    {re: /공헌이익률|공헌이익/, title: '공헌이익 · 공헌이익률 (Contribution Margin)', desc: '객실 요금(ADR)에서 청소·어메니티·수수료 등 변동비를 뺀 순수 이익입니다. 기본 마진 70% 기준: 1박 100 · 3박 정상 투숙 시 +210 수익.'},
+    {re: /Walk\s*이관\s*비용\s*배수|Walk|이관\s*비용|재생\s*이관/, title: 'Walk (초과 예약 이관) & 이관 비용', desc: '객실 초과 예약으로 투숙객을 타 호텔로 안내·보상하는 상황입니다. 투숙 매출은 0원이 되고 ADR × 숙박일수 × 배수(기본 2.00배)만큼 손실이 발생합니다.'},
+    {re: /예측\s*위험\s*상한|초과\s*확률|초과확률/, title: '공통 예측 위험 상한 (일별 초과확률)', desc: '하루 기준으로 실제 도착 투숙객이 총 객실 수를 넘길 확률의 허용 상한(안전벨트, 기본 5%)입니다. 5대 전략 모두에 동일하게 적용됩니다.'},
+    {re: /고단가\s*보호|가격\s*보호/, title: 'AI + 고단가 보호 (Yield Protection)', desc: '예측 점유율 ≥80% & 리드타임 ≥14일인 성수기·공급 제한 구간에서 검증 ADR 60분위수 미만 저단가 예약을 거절해 고단가 고객용 객실을 보존합니다.'},
+    {re: /보증금\s*없는|No\s*Deposit/, title: 'No Deposit (무보증금 예약 필터)', desc: '보증금 없는 예약군만 추출해 전용 가상 재고로 엄격히 재검증합니다. Non Refund 단체 계약의 왜곡을 제거하며, "무료취소 보장"을 뜻하지 않습니다.'},
+    {re: /조건부\s*최소\s*단가|최소\s*단가/, title: '조건부 최소 단가 (Minimum Acceptable ADR)', desc: '현재 취소 확률·재고·마진·이관 비용을 고정했을 때 수락 조건을 충족하는 1박 단가 하한입니다. 가격 인하 권고가 아닙니다.'},
+    {re: /시나리오\s*객실\s*용량|가정\s*용량|숙박일별\s*총\s*객실\s*수|70분위수/, title: '가정 객실 용량 (검증 코호트 70분위수)', desc: '실제 호텔 객실 수가 아닌 검증 코호트 야간 점유의 70분위수(Resort 87실 / City 138실)입니다. 75%·50% 프리셋으로 성수기 스트레스 테스트를 할 수 있습니다.'},
+    {re: /Resort\s*Hotel/, title: 'Resort Hotel (휴양형 리조트 데이터)', desc: '정제 유효 39,307건(33.5%) · 전체 취소율 28.1% · 평균 4.37박(장기 휴양 연박 중심) · 평균 ADR 96.8 · 기본 용량 87실/일.'},
+    {re: /City\s*Hotel/, title: 'City Hotel (도심형 시티 호텔 데이터)', desc: '정제 유효 78,091건(66.5%) · 전체 취소율 42.2%(고변동성) · 평균 3.00박(단기 출장·도시 여행) · 평균 ADR 106.9 · 기본 용량 138실/일.'},
+    {re: /TreeSHAP|로그오즈/, title: 'TreeSHAP & 로그오즈 기여도', desc: '개별 예약의 취소 위험 점수(보정 전 로그오즈)에 각 입력 조건이 얼마나 기여했는지 분해해 보여주는 설명 기법입니다(인과효과 아님).'},
+    {re: /ROC-AUC/, title: 'ROC-AUC (판별 성능 지표)', desc: '모델이 취소 예약과 비취소 예약을 얼마나 잘 구별하는지 나타냅니다(0.5=무작위, 1.0=완벽). 단순 정답률(Accuracy)과 다릅니다.'},
+    {re: /Brier\s*Score|Brier/, title: 'Brier Score (확률 정확도 오차)', desc: '예측 취소 확률과 실제 취소 결과 사이의 평균 제곱 오차입니다. 낮을수록 실제 비율에 정확히 맞으며, Isotonic 보정으로 개선합니다.'},
+    {re: /리드타임|lead_time/, title: '리드타임 (Lead Time)', desc: '예약 접수일부터 체크인(도착일)까지의 사전 예약 기간(일)입니다. 리드타임이 길수록 취소 변동성이 커지는 핵심 예측 변수입니다.'},
+    {re: /연박|PMF/, title: '연박 공유 재고 & Poisson-binomial (PMF)', desc: '체크인일부터 체크아웃 전날까지 모든 숙박일 객실 재고를 공유하며, Monte Carlo 근사 대신 정확한 Poisson-binomial 분포로 초과확률을 계산합니다.'},
+    {re: /\bADR\b|1박\s*단가/, title: 'ADR (Average Daily Rate · 1박 객실 단가)', desc: '객실 1박당 평균 판매 단가입니다. StayOpt는 원자료 통화를 달러/원으로 단정하지 않으며, 공헌이익과 Walk 이관 비용 계산의 기준이 됩니다.'},
+  ];
+  const COMBINED_RE = new RegExp('(' + GLOSSARY.map(g => g.re.source).join('|') + ')', 'g');
+  let tipEl = null;
+  function ensureTip() {
+    if (tipEl && document.body.contains(tipEl)) return tipEl;
+    tipEl = document.getElementById('stayopt-glossary-tip') || document.createElement('div');
+    tipEl.id = 'stayopt-glossary-tip';
+    tipEl.setAttribute('role', 'tooltip');
+    if (!tipEl.parentNode) document.body.appendChild(tipEl);
+    return tipEl;
+  }
+  function showTip(target) {
+    const tip = ensureTip();
+    tip.innerHTML = `<div class="tip-title">${target.dataset.termTitle}</div><div class="tip-desc">${target.dataset.termDesc}</div>`;
+    tip.classList.add('is-visible');
+    const r = target.getBoundingClientRect();
+    const tw = tip.offsetWidth || 300;
+    const th = tip.offsetHeight || 96;
+    let left = r.left + r.width / 2 - tw / 2;
+    left = Math.max(12, Math.min(left, hostWindow.innerWidth - tw - 12));
+    let top = r.top - th - 10;
+    if (top < 12) top = r.bottom + 10;
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  }
+  function hideTip() {
+    if (tipEl) tipEl.classList.remove('is-visible');
+  }
+  const SKIP_TAGS = new Set(['SCRIPT','STYLE','INPUT','TEXTAREA','SELECT','OPTION','BUTTON','CODE','PRE','SVG','A']);
+  function applyGlossary() {
+    const roots = document.querySelectorAll('.stApp [data-testid="stMarkdownContainer"] p, .stApp [data-testid="stMarkdownContainer"] li, .stApp [data-testid="stCaptionContainer"] p, .stApp [data-testid="stWidgetLabel"] p, .stApp [data-testid="stMetricLabel"] p, .stApp .lux-kpi-label, .stApp .lux-kpi-note, .stApp .lux-hero-lead, .stApp .decision strong, .stApp .decision p, .stApp .chip');
+    roots.forEach(el => {
+      if (el.dataset.glossaryDone === '1' || el.closest('.hotel-entrance,#stayopt-glossary-tip,button,a')) return;
+      el.dataset.glossaryDone = '1';
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.nodeValue || !n.nodeValue.trim()) continue;
+        const p = n.parentElement;
+        if (!p || SKIP_TAGS.has(p.tagName) || p.closest('.stayopt-term,button,a')) continue;
+        COMBINED_RE.lastIndex = 0;
+        if (COMBINED_RE.test(n.nodeValue)) nodes.push(n);
+      }
+      nodes.forEach(textNode => {
+        const text = textNode.nodeValue;
+        COMBINED_RE.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let last = 0, match;
+        while ((match = COMBINED_RE.exec(text)) !== null) {
+          if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+          const word = match[0];
+          const entry = GLOSSARY.find(g => new RegExp('^(?:' + g.re.source + ')$').test(word));
+          if (entry) {
+            const span = document.createElement('span');
+            span.className = 'stayopt-term';
+            span.tabIndex = 0;
+            span.textContent = word;
+            span.dataset.termTitle = entry.title;
+            span.dataset.termDesc = entry.desc;
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(word));
+          }
+          last = match.index + word.length;
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        textNode.parentNode?.replaceChild(frag, textNode);
+      });
+    });
+  }
+  document.addEventListener('mouseover', e => { const t = e.target.closest?.('.stayopt-term'); if (t) showTip(t); });
+  document.addEventListener('mouseout', e => { if (e.target.closest?.('.stayopt-term')) hideTip(); });
+  document.addEventListener('focusin', e => { const t = e.target.closest?.('.stayopt-term'); if (t) showTip(t); });
+  document.addEventListener('focusout', e => { if (e.target.closest?.('.stayopt-term')) hideTip(); });
+  hostWindow.addEventListener('scroll', hideTip, {passive: true});
+
   const observer = new MutationObserver(records => {
-    // Ignore animation text/overlay mutations; observe Streamlit's actual content changes.
-    if (!records.some(record => !record.target.closest?.('.hotel-entrance,[data-count],.workspace-journey-fill'))) return;
+    // Ignore animation text/overlay/tooltip mutations; observe Streamlit's actual content changes.
+    if (!records.some(record => !record.target.closest?.('.hotel-entrance,[data-count],.workspace-journey-fill,#stayopt-glossary-tip,.stayopt-term'))) return;
     if (framePending) return;
     framePending = true;
     requestAnimationFrame(() => {framePending=false; refresh();});
