@@ -14,12 +14,29 @@ POLICY_COLORS=[SLATE,'#99B9C8',BLUE,TEAL,ORANGE]
 CHART_CONFIG={'displaylogo':False,'modeBarButtonsToRemove':['lasso2d','select2d']}
 
 
+@st.cache_data(show_spinner=False, max_entries=1)
+def _lobby_data_uri() -> str:
+    import base64
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent / 'static'
+    jpg = root / 'hotel-lobby-bg.jpg'
+    png = root / 'hotel-lobby-v2.png'
+    if jpg.exists():
+        return 'data:image/jpeg;base64,' + base64.b64encode(jpg.read_bytes()).decode('ascii')
+    if png.exists():
+        return 'data:image/png;base64,' + base64.b64encode(png.read_bytes()).decode('ascii')
+    return '/app/static/hotel-lobby-v2.png'
+
+
 def setup_style():
     from pathlib import Path
+    data_uri = _lobby_data_uri()
     css = '\n'.join(Path(__file__).with_name(name).read_text(encoding='utf-8') for name in ['stayopt.css', 'entrance.css', 'readability.css', 'luxury_hotel.css'])
+    css = css.replace('/app/static/hotel-lobby-v2.png', data_uri)
     st.markdown(f'<style>{css}</style>', unsafe_allow_html=True)
     st.markdown('<div class="entrance-bootstrap" aria-hidden="true"><span>StayOpt</span></div>',unsafe_allow_html=True)
     script = Path(__file__).with_name('experience.js').read_text(encoding='utf-8')
+    script = script.replace('/app/static/hotel-lobby-v2.png', data_uri)
     st.iframe(f'<script>{script}</script>', height=1, tab_index=-1, alt='StayOpt 화면 전환 컨트롤러')
 
 
