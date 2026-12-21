@@ -14,6 +14,10 @@ from src.data_utils import (
 )
 from src.modeling import train_calibrated_cancellation_model
 from src.optimizer import compute_risk_frontier, run_newsvendor_overbooking_backtest
+import importlib, inspect
+import src.ui as _ui_mod
+if 'bt' not in inspect.signature(_ui_mod.workspace_summary).parameters:
+    _ui_mod = importlib.reload(_ui_mod)
 from src.ui import setup_style,chips,workspace_header,workspace_summary
 from src.view_overview import render_overview
 from src.view_inventory import render_inventory
