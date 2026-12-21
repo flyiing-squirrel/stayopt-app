@@ -53,17 +53,17 @@ def require_password() -> None:
     st.markdown(
         """<style>
         [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-        .entrance-bootstrap, .stayopt-entrance { display: none !important; }
+        /* The automatic entrance also runs before the sign-in screen. */
         .block-container { max-width: 520px !important; padding-top: 11vh !important; }
         </style>""",
         unsafe_allow_html=True,
     )
     st.markdown(
-        """<div class="lux-auth-card">
+        """<div class="lux-auth-card" data-stayopt-ready="login">
           <div class="lux-auth-crest">❖ STAYOPT</div>
           <div class="lux-auth-kicker">PRIVATE CONCIERGE ACCESS</div>
           <h1>StayOpt</h1>
-          <p>호텔 운영 의사결정 워크스페이스에 입장하려면 접근 비밀번호를 입력해 주세요.</p>
+          <p>공유 데모 워크스페이스입니다. 접근 비밀번호를 입력해 주세요. 비공개 고객 데이터는 업로드하지 마세요.</p>
         </div>""",
         unsafe_allow_html=True,
     )
@@ -71,7 +71,7 @@ def require_password() -> None:
         entered = st.text_input('접근 비밀번호', type='password', placeholder='비밀번호를 입력하세요', key='stayopt_pw_input')
         submitted = st.form_submit_button('워크스페이스 입장', type='primary', width='stretch')
     if submitted:
-        if hmac.compare_digest(entered.strip(), _expected_password()):
+        if hmac.compare_digest(entered.strip().encode('utf-8'), _expected_password().encode('utf-8')):
             st.session_state['_stayopt_authed'] = True
             st.rerun()
         else:
@@ -155,7 +155,7 @@ with st.sidebar:
                 args=(capacity_key,max(1,int(default_cap*pct/100))))
         capacity=st.number_input('숙박일별 총 객실 수',min_value=1,max_value=2000,value=default_cap,
             key=f'capacity_{hotel}_{no_deposit}',help='실제 호텔 용량이 아닌 가정입니다. 기본값은 검증 코호트 야간 점유의 70분위수입니다.')
-        margin=st.slider('공헌이익률 (%)',0,100,70,5,key='margin',help='객실 요금(ADR)에서 청소·어메니티·수수료 등 변동비를 뺀 순수 이익 비율입니다. 투숙 공헌이익 = ADR × 숙박일수 × 마진')/100
+        margin=st.slider('공헌이익률 (%)',0,100,70,5,key='margin',help='매출(ADR)에서 청소·어메니티·수수료 등 변동비를 뺀 비율(고정비 차감 전)입니다. 투숙 공헌이익 = ADR × 숙박일수 × 마진')/100
         walk_mult=st.slider('Walk 이관 비용 배수',0.0,5.0,2.0,.25,key='walk_mult',help='이관 비용 = 해당 예약 ADR × 전체 숙박일수 × 배수')
         risk=st.slider('공통 예측 위험 상한 (%)',0,50,5,key='risk')/100
         st.caption('모든 전략에 같은 일별 잠재 객실 초과확률 상한을 적용합니다. 실제 Walk 발생률을 보장하는 값은 아닙니다.')
