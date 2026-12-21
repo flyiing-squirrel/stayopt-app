@@ -195,7 +195,7 @@ with st.spinner('예약 취소 확률과 연박 객실 재고를 계산하고 �
         with st.expander('오류 상세'): st.code(str(error))
         st.stop()
 
-workspace_summary(te,bundle.test_probs_cal,capacity,risk)
+workspace_summary(te,bundle.test_probs_cal,capacity,risk,bt=bt,margin=margin,walk_mult=walk_mult,model_label=model)
 
 config=AdmissionConfig(margin,walk_mult,risk,fit_price_protection(va))
 shared_inventory=render_inventory_connection(bt,display_hotel)
@@ -203,7 +203,7 @@ st.markdown('<div class="workspace-journey" aria-hidden="true"><div class="works
 t1,t2,t3,t4,t5=st.tabs(['운영 개요','객실 캘린더','예약 진단','일괄 판정','검증·리포트'])
 with t1:
     render_queue(te,bundle,shared_inventory,config)
-    with st.expander('전략 비교·매출 시나리오 분석'):
+    with st.expander('전략 비교·매출 시나리오 분석', expanded=True):
         render_overview(bt,frontier_df=frontier_df,current_risk=risk)
     with st.expander('채널별 취소 노출 분석'):
         render_channels(te)

@@ -52,14 +52,33 @@ def workspace_header(hotel):
     </div>""", unsafe_allow_html=True)
 
 
-def workspace_summary(te, probabilities, capacity, risk):
+def workspace_summary(te, probabilities, capacity, risk, bt=None, margin=0.7, walk_mult=2.0, model_label='LightGBM'):
     hotel = st.session_state.get('_stayopt_display_hotel', 'Resort Hotel')
     high_risk = int((pd.Series(probabilities) >= .6).sum())
+    if bt is not None:
+        from src.optimizer import POLICIES, AI_POLICY
+        ai = bt.metrics_by_policy[AI_POLICY]
+        base = bt.metrics_by_policy[POLICIES[0]]
+        gain = ai['rev'] - base['rev']
+        gain_pct = (gain / base['rev'] * 100) if base['rev'] else 0.0
+        model_short = 'LightGBM' if 'LightGBM' in str(model_label) else 'Logistic'
+        first_stat = (
+            'AI CONTRIBUTION',
+            'AI 추정 공헌이익',
+            f"{ai['rev']:,.0f}",
+            '',
+            f'기준 대비 {gain:+,.0f} ({gain_pct:+.1f}%) · {model_short}',
+            'attention',
+        )
+        walk_note = f"재생 Walk {ai['walks']:,}건 · 일별 초과확률"
+    else:
+        first_stat = ('RESERVATIONS', '분석 대상 예약', f'{len(te):,}', '건', '과거 테스트 코호트', '')
+        walk_note = '일별 잠재 객실 초과확률'
     stats = [
-        ('RESERVATIONS', '분석 대상 예약', f'{len(te):,}', '건', '과거 테스트 코호트', ''),
-        ('PRIORITY ALERT', '우선 확인 대상', f'{high_risk:,}', '건', '추정 취소 확률 60% 이상', 'attention'),
-        ('ROOM INVENTORY', '시나리오 객실 용량', f'{capacity:,}', '실 / 일', '운영 가정에서 변경 가능', ''),
-        ('RISK CEILING', '예측 위험 상한', f'{risk:.0%}', '', '일별 잠재 객실 초과확률', ''),
+        first_stat,
+        ('PRIORITY ALERT', '우선 확인 대상', f'{high_risk:,}', '건', f'전체 {len(te):,}건 중 취소 60% 이상', ''),
+        ('ROOM INVENTORY', '시나리오 객실 용량', f'{capacity:,}', '실 / 일', f'마진 {int(round(margin * 100))}% · Walk {walk_mult:.2f}배', ''),
+        ('RISK CEILING', '예측 위험 상한', f'{risk:.0%}', '', walk_note, ''),
     ]
     def count_markup(value):
         target = value.replace(',', '').replace('%', '')
